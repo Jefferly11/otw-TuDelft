@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#143278">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Taalhuis NL">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Taalhuis — Kamus &amp; Studio Belajar Bahasa Belanda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f4f7fc, #090f1d);
+  --surface: light-dark(#ffffff, #111a2e);
+  --surface-2: light-dark(#edf2fb, #17233d);
+  --surface-3: light-dark(#e2eaf8, #1e2d4d);
+  --ink: light-dark(#0f192e, #ecf1fb);
+  --ink-2: light-dark(#33415c, #b9c5df);
+  --mute: light-dark(#5d6b86, #8b9ab9);
+  --delft: light-dark(#173b8f, #7aa7ff);
+  --delft-strong: light-dark(#112c6e, #5b8ef7);
+  --delft-soft: light-dark(rgba(23,59,143,.09), rgba(122,167,255,.14));
+  --hero-a: light-dark(#112b6b, #0c1b44);
+  --hero-b: light-dark(#1d4ab0, #152f70);
+  --or: #ff6b1a;
+  --or-deep: #d95206;
+  --or-soft: light-dark(rgba(255,107,26,.12), rgba(255,122,48,.18));
+  --teal: light-dark(#0d7a6b, #45d4be);
+  --teal-soft: light-dark(rgba(13,122,107,.11), rgba(69,212,190,.15));
+  --line: light-dark(#dbe3f2, #233253);
+  --line-strong: light-dark(#c3d0e8, #314570);
+  --ok: light-dark(#117d41, #56db8b);
+  --mid: light-dark(#b26500, #f5b74f);
+  --bad: light-dark(#c92a2a, #ff8585);
+  --shadow-sm: light-dark(0 2px 8px rgba(15,25,46,.05), 0 2px 10px rgba(0,0,0,.28));
+  --shadow-md: light-dark(0 12px 32px rgba(17,43,107,.08), 0 14px 36px rgba(0,0,0,.42));
+  --shadow-lg: light-dark(0 20px 50px rgba(15,25,46,.16), 0 24px 56px rgba(0,0,0,.6));
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 26px;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15.5px/1.6 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+}
+h1, h2, h3, .hw {
+  font-family: 'Fraunces', Georgia, serif;
+  line-height: 1.12;
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+button { font: inherit; font-size: 15px; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: transform .12s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease; }
+input, select, textarea { font: inherit; font-size: 16px; }
+button:active:not(:disabled) { transform: scale(.98); }
+:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
+
+/* ---------- Header & Hero ---------- */
+.top {
+  position: relative;
+  background: linear-gradient(135deg, var(--hero-a) 0%, var(--hero-b) 100%);
+  color: #fff;
+  padding: 20px max(4vw, 16px) 0;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(10, 22, 58, .18);
+}
+.top::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 18px 18px, rgba(255,255,255,.09) 2px, transparent 2.5px),
+    radial-gradient(circle at 85% -10%, rgba(255,107,26,.28), transparent 42%);
+  background-size: 36px 36px, 100% 100%;
+  pointer-events: none;
+}
+.top-inner {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.24);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
+  flex: none;
+}
+.brand-title {
+  display: flex;
+  flex-direction: column;
+}
+.brand-title small {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: #ffb38a;
+}
+.brand-title h1 {
+  font-size: clamp(22px, 3vw, 30px);
+  color: #fff;
+}
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pill-btn {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.22);
+  background: rgba(255,255,255,.11);
+  color: #fff;
+  font-weight: 600;
+  font-size: 13.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(8px);
+}
+.pill-btn:hover { background: rgba(255,255,255,.2); }
+.pill-btn.icon-only { width: 40px; padding: 0; justify-content: center; }
+
+/* Equalizer animasi saat suara Belanda diputar */
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  width: 14px;
+}
+.eq i {
+  display: block;
+  width: 3px;
+  height: 4px;
+  border-radius: 2px;
+  background: #ff9d66;
+  transition: height .15s;
+}
+body.is-speaking .eq i:nth-child(1) { animation: eqbar .55s ease-in-out infinite alternate; }
+body.is-speaking .eq i:nth-child(2) { animation: eqbar .45s ease-in-out .12s infinite alternate; }
+body.is-speaking .eq i:nth-child(3) { animation: eqbar .62s ease-in-out .24s infinite alternate; }
+@keyframes eqbar { from { height: 4px; } to { height: 14px; background: #5effa3; } }
+
+.hero-sub {
+  margin: 10px 0 16px;
+  color: rgba(255,255,255,.86);
+  max-width: 68ch;
+  font-size: 14.5px;
+}
+
+/* Search Bar */
+.search-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: stretch;
+  margin-bottom: 4px;
+}
+.search-wrap {
+  flex: 1 1 300px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.search-wrap svg.s-ico {
+  position: absolute;
+  left: 15px;
+  width: 19px;
+  height: 19px;
+  color: #5b6b88;
+  pointer-events: none;
+}
+.search-wrap input {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.3);
+  padding: 0 74px 0 44px;
+  background: rgba(255,255,255,.97);
+  color: #0f192e;
+  font-weight: 500;
+  box-shadow: 0 4px 16px rgba(0,0,0,.12);
+}
+.search-wrap input::placeholder { color: #6c7a96; }
+.search-clear {
+  position: absolute;
+  right: 10px;
+  border: 0;
+  background: #e6ecf7;
+  color: #243659;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 13px;
+}
+.search-clear[hidden] { display: none; }
+.kbd-hint {
+  position: absolute;
+  right: 12px;
+  padding: 2px 8px;
+  border-radius: 7px;
+  background: #edf1f9;
+  border: 1px solid #d2dced;
+  color: #556585;
+  font: 600 12px 'JetBrains Mono', monospace;
+  pointer-events: none;
+}
+.search-bar select {
+  min-height: 48px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.3);
+  padding: 0 14px;
+  background: rgba(255,255,255,.97);
+  color: #0f192e;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(0,0,0,.12);
+}
+.btn-rand {
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.28);
+  background: rgba(255,255,255,.14);
+  color: #fff;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-rand:hover { background: rgba(255,255,255,.22); }
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-top: 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button {
+  flex: none;
+  border: 0;
+  background: rgba(255,255,255,.08);
+  color: rgba(255,255,255,.84);
+  padding: 11px 18px;
+  min-height: 46px;
+  border-radius: 14px 14px 0 0;
+  font-weight: 700;
+  font-size: 14.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.tabs button svg { width: 18px; height: 18px; opacity: .9; }
+.tabs button:hover { background: rgba(255,255,255,.16); color: #fff; }
+.tabs button[aria-selected="true"] {
+  background: var(--bg);
+  color: var(--delft);
+  box-shadow: 0 -2px 10px rgba(0,0,0,.08);
+}
+
+body[data-v="belajar"] .hero-sub,
+body[data-v="belajar"] .search-bar,
+body[data-v="bunyi"] .search-bar,
+body[data-v="kalimat"] .search-bar { display: none; }
+
+/* ---------- Main Layout ---------- */
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px max(4vw, 16px) 64px;
+}
+.view[hidden] { display: none !important; }
+
+/* Quick Filter Chips in Kamus */
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  scrollbar-width: thin;
+}
+.chip {
+  flex: none;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-weight: 600;
+  font-size: 13.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: var(--shadow-sm);
+}
+.chip:hover { border-color: var(--delft); color: var(--delft); }
+.chip[aria-pressed="true"] {
+  background: var(--delft);
+  color: var(--surface);
+  border-color: var(--delft);
+}
+
+/* ---------- Kamus Grid ---------- */
+.dict {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.18fr);
+  gap: 24px;
+  align-items: start;
+}
+.list-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 8px;
+}
+.list {
+  display: grid;
+  gap: 8px;
+  max-height: 74vh;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  text-align: left;
+  color: inherit;
+  width: 100%;
+  box-shadow: var(--shadow-sm);
+}
+.item:hover {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+}
+.item[aria-current="true"] {
+  border-color: var(--delft);
+  background: var(--delft-soft);
+  box-shadow: 0 0 0 1px var(--delft);
+}
+.item .grow { flex: 1; }
+.item-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.item b { font-weight: 700; font-size: 16px; color: var(--ink); }
+.item .sub-id { color: var(--ink-2); font-size: 13.8px; display: block; margin-top: 1px; }
+.item .sub-ph { color: var(--mute); font: 500 12px 'JetBrains Mono', monospace; display: block; margin-top: 2px; }
+
+/* Article Gender Badges (de vs het) */
+.art-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+.art-de { background: var(--delft-soft); color: var(--delft); border: 1px solid color-mix(in srgb, var(--delft) 25%, transparent); }
+.art-het { background: var(--teal-soft); color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 28%, transparent); }
+
+.star { color: var(--or); font-size: 18px; }
+.qplay {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--delft);
+  display: grid;
+  place-items: center;
+}
+.qplay:hover { background: var(--delft); color: var(--surface); border-color: var(--delft); }
+
+/* ---------- Word Studio Card ---------- */
+.card {
+  position: sticky;
+  top: 18px;
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  padding: clamp(22px, 3vw, 32px);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+}
+.card-badges {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--delft);
+  background: var(--delft-soft);
+  border: 1px solid color-mix(in srgb, var(--delft) 22%, transparent);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+.hw {
+  font-size: clamp(32px, 4.4vw, 48px);
+  color: var(--ink);
+  margin: 14px 0 6px;
+  overflow-wrap: anywhere;
+}
+.hw .hw-w {
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 0 3px;
+  margin: 0 -3px;
+  transition: background .15s, color .15s;
+}
+.hw .hw-w:hover, .hw .hw-w.active-w {
+  background: var(--or-soft);
+  color: var(--or-deep);
+}
+.mean {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--delft);
+  margin-bottom: 14px;
+}
+
+/* Box Cara Baca & Fonetik */
+.pron-box {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+.pron-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pron-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--mute);
+}
+.ipa-badge {
+  font: 500 13px 'JetBrains Mono', monospace;
+  color: var(--ink-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 2px 9px;
+  border-radius: 8px;
+}
+.ph-line {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+}
+.ph-word {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 3px 8px;
+  gap: 2px;
+}
+.ph-syl {
+  font: 600 14.5px 'JetBrains Mono', monospace;
+  color: var(--ink-2);
+  padding: 1px 3px;
+  border-radius: 5px;
+}
+.ph-syl.is-stress {
+  background: var(--or-soft);
+  color: light-dark(#c24100, #ff9c63);
+  font-weight: 800;
+}
+.ph-dot { color: var(--mute); font-weight: 700; margin: 0 1px; }
+.ph-sep { color: var(--mute); margin: 0 4px; }
+
+.pron-tips {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line-strong);
+}
+.pron-tip {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.pron-tip code {
+  flex: none;
+  font: 600 12px 'JetBrains Mono', monospace;
+  background: var(--delft-soft);
+  color: var(--delft);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+/* Buttons */
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.audio-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.mob-sheet-nav { display: none; }
+.btn {
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0 15px;
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn:hover { border-color: var(--line-strong); background: var(--surface-2); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn.pri {
+  background: var(--delft);
+  color: var(--surface);
+  border-color: var(--delft);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--delft) 28%, transparent);
+}
+.btn.pri:hover { background: var(--delft-strong); border-color: var(--delft-strong); }
+.btn.or {
+  background: var(--or);
+  color: #fff;
+  border-color: var(--or);
+  box-shadow: 0 4px 14px rgba(255,107,26,.3);
+}
+.btn.or:hover { background: var(--or-deep); border-color: var(--or-deep); }
+.btn.live {
+  background: #d92d20;
+  border-color: #d92d20;
+  color: #fff;
+  animation: pulse 1.25s infinite;
+}
+@keyframes pulse { 50% { box-shadow: 0 0 0 9px rgba(217,45,32,.22); } }
+@media (prefers-reduced-motion: reduce) { .btn.live { animation: none; } }
+
+/* Example Sentence Box */
+.ex {
+  margin-top: 18px;
+  padding: 16px;
+  background: var(--surface-2);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+}
+.ex-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.ex .nl { font-size: 18px; font-weight: 700; color: var(--ink); line-height: 1.45; }
+.ex .nl .ex-w {
+  cursor: pointer;
+  border-bottom: 1.5px dotted var(--line-strong);
+  padding: 1px 2px;
+  border-radius: 5px;
+  transition: background .15s, color .15s;
+}
+.ex .nl .ex-w:hover, .ex .nl .ex-w.active-w {
+  background: var(--delft-soft);
+  color: var(--delft);
+  border-bottom-color: var(--delft);
+}
+.ex .id { color: var(--ink-2); font-size: 14.5px; margin-top: 3px; }
+
+/* Speaking Coach */
+.coach {
+  margin-top: 18px;
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+  border-radius: var(--r-lg);
+  padding: 18px;
+  border: 1.5px solid var(--line);
+}
+.coach-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.heard-box {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.heard { font-size: 16px; font-weight: 600; color: var(--ink); }
+.words { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.words span { padding: 3px 11px; border-radius: 8px; font-weight: 700; font-size: 14px; }
+.w-ok { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
+.w-mid { background: color-mix(in srgb, var(--mid) 18%, transparent); color: var(--mid); }
+.w-bad { background: color-mix(in srgb, var(--bad) 16%, transparent); color: var(--bad); }
+.score-row { display: flex; align-items: baseline; gap: 12px; margin-top: 12px; }
+.score { font-family: 'Fraunces', serif; font-size: clamp(36px, 6vw, 54px); line-height: 1; color: var(--delft); }
+.meter { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 8px 0; }
+.meter i { display: block; height: 100%; background: linear-gradient(90deg, var(--or), #22c55e); width: 0; transition: width .45s ease; }
+.note { font-size: 13.5px; color: var(--mute); }
+.typed { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.typed input {
+  flex: 1 1 200px;
+  min-height: 42px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  padding: 0 12px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/* ---------- Latihan Bicara ---------- */
+.prac {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, .95fr);
+  gap: 24px;
+  align-items: start;
+}
+.stat {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.stat div {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 14px 10px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+.stat b { display: block; font-size: 26px; font-family: 'Fraunces', serif; color: var(--delft); }
+.side-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+}
+.hist { display: grid; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.hist li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+  font-size: 14.5px;
+}
+.hist em { font-style: normal; font-weight: 800; padding: 2px 9px; border-radius: 99px; font-size: 13px; }
+
+/* ---------- Susunan Kalimat & Dialog ---------- */
+.seg {
+  display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 4px;
+  gap: 4px;
+  margin-bottom: 18px;
+  max-width: 100%;
+  box-shadow: var(--shadow-sm);
+}
+.seg button {
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+.seg button[aria-pressed="true"] { background: var(--delft); color: var(--surface); }
+
+.pats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.pat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+}
+.pat h3 { font-size: 21px; margin: 0 0 10px; color: var(--delft); }
+.formula {
+  background: var(--or-soft);
+  border: 1.5px dashed var(--or);
+  color: light-dark(#9a3400, #ffb085);
+  border-radius: 12px;
+  padding: 9px 13px;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.pat p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+.exl { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
+.exl li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: var(--surface-2);
+  border-radius: 13px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  transition: border-color .2s, background .2s, transform .2s;
+}
+.exl li.playing-line {
+  border-color: var(--or);
+  background: var(--or-soft);
+  transform: translateX(3px);
+}
+.exl .t { flex: 1; }
+.exl .t b { display: block; font-weight: 700; color: var(--ink); }
+.exl .t span { color: var(--mute); font-size: 13.5px; }
+.mini {
+  flex: none;
+  min-height: 38px;
+  min-width: 38px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.mini:hover { border-color: var(--delft); color: var(--delft); }
+.spk-avatar {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 13px;
+  background: var(--delft);
+  color: var(--surface);
+}
+.spk-avatar.b { background: var(--or); color: #fff; }
+
+.conj { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14.5px; }
+.conj th, .conj td { padding: 9px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+.conj th { color: var(--mute); font-weight: 700; }
+.conj-btn {
+  border: 1px solid transparent;
+  background: var(--surface-2);
+  color: var(--delft);
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 8px;
+}
+.conj-btn:hover { border-color: var(--delft); background: var(--delft-soft); }
+
+/* ---------- Studio Bunyi Belanda ---------- */
+.sound-section { margin-bottom: 30px; }
+.sound-section h2 { font-size: 24px; color: var(--delft); margin-bottom: 4px; }
+.sound-section > p { margin: 0 0 14px; color: var(--ink-2); max-width: 72ch; }
+.guide {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr));
+  gap: 16px;
+}
+.g {
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  padding: 20px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.g-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.g .hw { font-size: 32px; color: var(--delft); margin: 0; }
+.g-ipa { font: 600 13.5px 'JetBrains Mono', monospace; color: var(--or-deep); background: var(--or-soft); padding: 3px 9px; border-radius: 8px; }
+.g-rule { margin: 0; color: var(--ink-2); font-size: 14.2px; }
+.g-exs { display: grid; gap: 7px; margin-top: auto; }
+.g-ex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 11px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.g-ex b { font-weight: 700; color: var(--ink); }
+.g-ex small { display: block; color: var(--mute); font-size: 12.5px; }
+.pair-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.pair-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.pair-item {
+  padding: 12px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--surface-2);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.pair-item:hover { border-color: var(--delft); background: var(--delft-soft); }
+.pair-item b { font-size: 18px; color: var(--delft); }
+.pair-item code { font: 600 12px 'JetBrains Mono', monospace; color: var(--or-deep); }
+.pair-item span { font-size: 13px; color: var(--mute); }
+
+.empty {
+  padding: 32px 20px;
+  text-align: center;
+  color: var(--mute);
+  background: var(--surface);
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--r-lg);
+}
+.sm { display: none; }
+.close, .grab { display: none; }
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 12, 26, .58);
+  backdrop-filter: blur(3px);
+  z-index: 25;
+}
+.scrim[hidden] { display: none; }
+
+/* ---------- Modal Pengaturan Suara ---------- */
+.vmodal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(6, 12, 26, .58);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.vmodal[hidden] { display: none; }
+.vpanel {
+  width: min(480px, 100%);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: 24px;
+  box-shadow: var(--shadow-lg);
+}
+.vpanel label {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  margin: 14px 0 6px;
+  color: var(--ink-2);
+}
+.vpanel select {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  padding: 0 12px;
+  font-weight: 600;
+}
+.speed-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.speed-pills button {
+  min-height: 42px;
+  border-radius: 11px;
+  border: 1.5px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.speed-pills button[aria-pressed="true"] {
+  border-color: var(--delft);
+  background: var(--delft);
+  color: var(--surface);
+}
+.chk-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  cursor: pointer;
+}
+.chk-row input { width: 18px; height: 18px; accent-color: var(--delft); }
+
+/* ---------- Responsive Mobile (HP Android & iPhone) ---------- */
+@media (max-width: 820px) {
+  .dict, .prac { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .list { max-height: none; padding-right: 0; }
+  .top { padding: calc(12px + env(safe-area-inset-top)) 14px 12px; }
+  .topbar { flex-wrap: nowrap; gap: 8px; }
+  .brand { gap: 9px; flex: 1; }
+  .brand-mark { width: 38px; height: 38px; border-radius: 11px; }
+  .brand-title small { font-size: 10px; letter-spacing: .06em; }
+  .brand-title h1 { font-size: clamp(16.5px, 4.5vw, 22px); line-height: 1.15; }
+  .pill-btn { min-height: 36px; padding: 0 11px; font-size: 12.5px; gap: 6px; }
+  .pill-btn.icon-only { width: 36px; padding: 0; }
+  .hero-sub { font-size: 13px; line-height: 1.45; margin: 8px 0 10px; }
+  .kbd-hint { display: none; }
+  .search-bar { gap: 8px; }
+  .search-wrap { flex: 1 1 100%; }
+  .search-wrap input { min-height: 46px; padding-right: 42px; border-radius: 13px; }
+  .search-bar select { flex: 1 1 0; min-height: 44px; border-radius: 12px; font-size: 14.5px; }
+  .btn-rand { flex: none; min-height: 44px; padding: 0 13px; border-radius: 12px; font-size: 13.5px; }
+  .chips { scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 6px; margin-bottom: 8px; }
+  .chips::-webkit-scrollbar { display: none; }
+  .tabs {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    gap: 2px;
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid var(--line);
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    z-index: 20;
+    box-shadow: 0 -8px 24px rgba(0,0,0,.12);
+  }
+  .tabs button {
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 3px;
+    border-radius: 12px;
+    font-size: 11px;
+    padding: 6px 2px;
+    min-height: 52px;
+    color: var(--mute);
+    background: transparent;
+  }
+  .tabs button svg { width: 20px; height: 20px; }
+  .tabs button[aria-selected="true"] {
+    background: var(--delft-soft);
+    color: var(--delft);
+    box-shadow: none;
+  }
+  .lg { display: none; }
+  .sm { display: inline; }
+  .seg { display: flex; width: 100%; }
+  .seg button { flex: 1; padding: 0 8px; font-size: 13px; }
+  main { padding: 14px 14px calc(94px + env(safe-area-inset-bottom)); }
+  .item { padding: 12px; border-radius: 14px; }
+  .dict .card {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    max-height: 92dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 24px 24px 0 0;
+    z-index: 35;
+    transform: translateY(105%);
+    visibility: hidden;
+    transition: transform .28s cubic-bezier(.2,.8,.2,1), visibility .28s;
+    padding: 10px 16px calc(28px + env(safe-area-inset-bottom));
+    box-shadow: var(--shadow-lg);
+  }
+  .dict .card.open { transform: none; visibility: visible; }
+  .grab { display: block; width: 42px; height: 5px; border-radius: 9px; background: var(--line-strong); margin: 0 auto 10px; }
+  .close {
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 17px;
+  }
+  .mob-sheet-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mob-sheet-nav button {
+    min-height: 36px;
+    padding: 0 11px;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .audio-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .audio-actions .btn { justify-content: center; padding: 0 10px; font-size: 13.5px; }
+  .ex .row .btn { flex: 1 1 calc(50% - 4px); justify-content: center; padding: 0 10px; font-size: 13px; }
+  .typed .btn { flex: 1 1 100%; justify-content: center; }
+  .prac .card { position: static; padding: 18px 15px; border-radius: 20px; }
+  .side-panel, .pat, .g, .pair-card { padding: 16px; border-radius: 20px; }
+  .vmodal { align-items: end; padding: 0; }
+  .vpanel { border-radius: 24px 24px 0 0; padding: 20px 18px calc(24px + env(safe-area-inset-bottom)); }
+  #toast { bottom: calc(78px + env(safe-area-inset-bottom)) !important; }
+}
+@media (prefers-reduced-motion: reduce) { .dict .card { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <rect x="3" y="5" width="26" height="6" rx="2" fill="#AE1C28"/>
+            <rect x="3" y="11" width="26" height="6" fill="#FFFFFF"/>
+            <rect x="3" y="17" width="26" height="6" rx="2" fill="#21468B"/>
+            <circle cx="24" cy="23" r="6" fill="#FF6B1A"/>
+            <path d="M22 23h4M24 21v4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <small>Taalhuis · Nederlands – Indonesia</small>
+          <h1>Kamus &amp; Studio Bahasa Belanda</h1>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="pill-btn" id="voiceBtn" title="Pengaturan suara &amp; kecepatan pelafalan Belanda">
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="voiceLabel">Suara NL</span>
+        </button>
+        <button type="button" class="pill-btn icon-only" id="themeBtn" aria-label="Ganti tema terang atau gelap" title="Tema Terang / Gelap">
+          <span id="themeIco">🌙</span>
+        </button>
+      </div>
+    </div>
+
+    <p class="hero-sub">Pelajari <b>5.000+ kata &amp; frasa sehari-hari</b> dengan <b>audio pelafalan Belanda asli (Algemeen Nederlands)</b>, pemecahan suku kata bertekanan, tips artikulasi otomatis, dan pelatih bicara interaktif.</p>
+
+    <div class="search-bar">
+      <div class="search-wrap">
+        <svg class="s-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Cari 5.000+ kata: agak, goedemorgen, sepeda, gezellig…" aria-label="Cari kata">
+        <span class="kbd-hint" id="qHint">/</span>
+        <button type="button" class="search-clear" id="qClear" hidden aria-label="Hapus pencarian">✕</button>
+      </div>
+      <select id="catSel" aria-label="Kategori"></select>
+      <button type="button" class="btn-rand" id="randBtn" title="Buka kata acak untuk dipelajari">🎲 Kata Acak</button>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Menu utama">
+      <button role="tab" data-v="belajar" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/><path d="M7 10v5c0 1.8 2.2 3.2 5 3.2s5-1.4 5-3.2v-5"/></svg>
+        <span>Belajar</span>
+      </button>
+      <button role="tab" data-v="kamus" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        <span>Kamus</span>
+      </button>
+      <button role="tab" data-v="bunyi" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg>
+        <span><span class="lg">Studio Pelafalan</span><span class="sm">Bunyi</span></span>
+      </button>
+      <button role="tab" data-v="kalimat" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        <span><span class="lg">Kalimat &amp; Dialog</span><span class="sm">Kalimat</span></span>
+      </button>
+      <button role="tab" data-v="latihan" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0014 0M12 17v4M8 21h8"/></svg>
+        <span><span class="lg">Latihan Bicara</span><span class="sm">Bicara</span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1: JALUR BELAJAR -->
+  <section class="view" id="v-belajar"></section>
+
+  <!-- TAB 2: KAMUS PINTAR -->
+  <section class="view" id="v-kamus" hidden>
+    <div class="chips" id="quickChips" role="group" aria-label="Filter cepat"></div>
+    <div class="dict">
+      <div>
+        <div class="list-head">
+          <span class="note" id="count"></span>
+          <span class="note">Biru = <b>de</b> · Hijau = <b>het</b></span>
+        </div>
+        <div class="list" id="list"></div>
+      </div>
+      <article class="card" id="card" aria-label="Detail kata"></article>
+    </div>
+    <div class="scrim" id="scrim" hidden></div>
+  </section>
+
+  <!-- TAB 3: STUDIO PELAFALAN & BUNYI -->
+  <section class="view" id="v-bunyi" hidden>
+    <div class="seg" role="group" aria-label="Mode studio pelafalan">
+      <button type="button" data-bmode="master" aria-pressed="true">Panduan Bunyi &amp; Mulut</button>
+      <button type="button" data-bmode="pairs" aria-pressed="false">Latihan Telinga (Pasangan Bunyi)</button>
+    </div>
+    <div id="b-master"></div>
+    <div id="b-pairs" hidden>
+      <p style="max-width:72ch;margin-top:0;color:var(--ink-2)">Latih kepekaan telingamu membedakan bunyi Belanda yang terdengar mirip bagi penutur Indonesia. Klik tiap kata atau tekan <b>🔊 Bandingkan</b> untuk mendengar perbedaannya secara berurutan.</p>
+      <div class="guide" id="pairsGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: POLA KALIMAT & DIALOG -->
+  <section class="view" id="v-kalimat" hidden>
+    <div class="seg" role="group" aria-label="Bagian kalimat">
+      <button type="button" data-s="pola" aria-pressed="true">Pola Kalimat &amp; Kata Kerja</button>
+      <button type="button" data-s="dialog" aria-pressed="false">Percakapan Sehari-hari</button>
+    </div>
+    <div id="s-pola">
+      <p style="max-width:72ch;margin-top:0;color:var(--ink-2)">Rumus susunan kalimat bahasa Belanda yang paling sering dipakai. Klik 🔊 untuk mendengar pelafalan normal, 🐢 untuk pelan, atau <b>Latih</b> untuk menguji pengucapanmu.</p>
+      <div class="pats" id="pats"></div>
+    </div>
+    <div id="s-dialog" hidden>
+      <p style="max-width:72ch;margin-top:0;color:var(--ink-2)">Percakapan nyata sehari-hari di Belanda. Tekan <b>▶ Putar Percakapan</b> untuk mendengar seluruh dialog baris demi baris dengan penanda kalimat aktif.</p>
+      <div class="pats" id="dlgs"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: LATIHAN BICARA -->
+  <section class="view" id="v-latihan" hidden>
+    <div class="prac">
+      <article class="card" id="pcard"></article>
+      <aside class="side-panel">
+        <div class="stat">
+          <div><b id="sTot">0</b><span class="note">Dicoba</span></div>
+          <div><b id="sAvg">–</b><span class="note">Rata-rata</span></div>
+          <div><b id="sStreak">0</b><span class="note">Beruntun ≥80</span></div>
+        </div>
+        <h2 style="font-size:20px;margin-bottom:10px">Riwayat Pengucapan</h2>
+        <ul class="hist" id="hist"></ul>
+        <p class="note" style="margin-top:16px">💡 <b>Tips belajar efektif:</b> Dengarkan dulu tombol <b>🐢 Pelan</b> atau <b>🔍 Per Kata</b>, perhatikan suku kata berhuruf <b>BESAR</b>, lalu ucapkan dengan santai.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<!-- MODAL PENGATURAN SUARA BELANDA -->
+<div class="vmodal" id="vModal" hidden>
+  <div class="vpanel" role="dialog" aria-modal="true" aria-labelledby="vModalTitle">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <h2 id="vModalTitle" style="font-size:22px;color:var(--delft)">Pengaturan Suara Belanda</h2>
+      <button type="button" class="mini" id="vClose" aria-label="Tutup">✕</button>
+    </div>
+    <p class="note" style="margin:6px 0 0">Aplikasi ini memakai mesin pelafalan asli bahasa Belanda (<i>Algemeen Nederlands</i>) sehingga pelafalan <b>g, ui, eu, ij, oe, sch</b> terdengar akurat meskipun Windows belum memasang paket suara Belanda.</p>
+
+    <label for="vEngine">Sumber Suara Bahasa Belanda</label>
+    <select id="vEngine"></select>
+
+    <label>Kecepatan Bicara Standar</label>
+    <div class="speed-pills" id="vSpeeds">
+      <button type="button" data-rate="1">Normal (1.0×)</button>
+      <button type="button" data-rate="0.85">Belajar (0.85×)</button>
+      <button type="button" data-rate="0.7">Lambat (0.7×)</button>
+    </div>
+
+    <label class="chk-row">
+      <input type="checkbox" id="vAuto">
+      <span style="font-weight:600;color:var(--ink)">Putar suara otomatis saat membuka kata di Kamus</span>
+    </label>
+
+    <div class="row" style="margin-top:14px" id="pwaInstallRow" hidden>
+      <button type="button" class="btn or" id="pwaInstallBtn" style="width:100%;justify-content:center">📲 Pasang Aplikasi di Layar Utama HP</button>
+    </div>
+
+    <div class="row" style="margin-top:18px;justify-content:space-between">
+      <button type="button" class="btn pri" id="vTest">🔊 Uji Suara Belanda</button>
+      <button type="button" class="btn" id="vDone">Selesai</button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="kata-01.js"></script>
+<script src="kata-02.js"></script>
+<script src="kata-03.js"></script>
+<script src="kata-04.js"></script>
+<script src="kata-05.js"></script>
+<script src="kata-06.js"></script>
+<script src="kata-07.js"></script>
+<script src="kata-08.js"></script>
+<script src="kata-09.js"></script>
+<script src="kata-10.js"></script>
+<script src="kata-11.js"></script>
+<script src="kata-12.js"></script>
+<script src="kata-13.js"></script>
+<script src="kata-14.js"></script>
+<script src="kata-15.js"></script>
+<script src="kata-16.js"></script>
+<script src="kata-17.js"></script>
+<script src="kata-18.js"></script>
+<script src="kata-19.js"></script>
+<script src="kata-20.js"></script>
+<script src="kata-21.js"></script>
+<script src="kata-22.js"></script>
+<script src="kata-23.js"></script>
+<script src="kata-24.js"></script>
+<script src="kata-25.js"></script>
+<script src="kata-26.js"></script>
+<script src="pelafalan.js"></script>
+<script>
+{
+  const DA = window.DutchAudio;
+  const W = D.map((r, i) => {
+    const nl = r[0];
+    const m = /^(de|het)\s+/i.exec(nl);
+    return { i, nl, id: r[1], ph: r[2], cat: r[3], exNl: r[4], exId: r[5], art: m ? m[1].toLowerCase() : '' };
+  });
+
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('kb_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('kb_' + k, JSON.stringify(v)); } catch (e) {} }
+  };
+
+  let favs = new Set(store.get('favs', []));
+  let hist = store.get('hist', []);
+  let sel = W[1] || W[0];
+  let ptarget = null, pmode = 'kata';
+  let artFilter = ''; // '' | 'de' | 'het'
+  let activeDialogIdx = -1;
+  let tts = null, dict = null;
+
+  /* ---------- Tema Terang / Gelap ---------- */
+  function applyTheme(t) {
+    if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    else delete document.documentElement.dataset.theme;
+    const isDark = t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches);
+    $('#themeIco').textContent = isDark ? '☀️' : '🌙';
+  }
+  let curTheme = store.get('theme', '');
+  applyTheme(curTheme);
+  $('#themeBtn').addEventListener('click', () => {
+    const isDark = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+    curTheme = isDark ? 'light' : 'dark';
+    store.set('theme', curTheme);
+    applyTheme(curTheme);
+  });
+
+  /* ---------- Toast ---------- */
+  let toastT;
+  function toast(m) {
+    const n = $('#toast') || Object.assign(document.body.appendChild(document.createElement('div')), { id: 'toast' });
+    n.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:min(560px,92vw);background:var(--ink);color:var(--surface);padding:12px 18px;border-radius:14px;z-index:80;font-weight:600;font-size:14.5px;box-shadow:var(--shadow-lg)';
+    n.textContent = m;
+    n.hidden = false;
+    clearTimeout(toastT);
+    toastT = setTimeout(() => { n.hidden = true; }, 4500);
+  }
+
+  /* ---------- Integrasi Audio Bahasa Belanda ---------- */
+  function speak(text, slow) {
+    activeDialogIdx = -1;
+    updateDialogButtons();
+    DA.speak(text, { slow: !!slow }).then(ok => {
+      if (!ok && tts) {
+        tts.speak(DA.cleanForDutchTTS(text), { language: 'nl', rate: slow ? 0.7 : 1 }).catch(() => {});
+      } else if (!ok) {
+        toast('Gagal memuat audio Belanda. Pastikan koneksi internet aktif atau pasang suara Dutch (nl-NL) di sistem.');
+      }
+    });
+  }
+
+  /* Modal Pengaturan Suara */
+  function populateVoiceModal() {
+    const voices = DA.getVoices();
+    const selEl = $('#vEngine');
+    selEl.innerHTML = `<option value="cloud">☁️ Suara Neural Belanda Cloud (Otomatis — Direkomendasikan)</option>` +
+      voices.map(v => `<option value="${esc(v.name)}">🔊 ${esc(v.name)} (${esc(v.lang)})</option>`).join('');
+    selEl.value = voices.some(v => v.name === DA.prefs.engine) ? DA.prefs.engine : 'cloud';
+    document.querySelectorAll('#vSpeeds button').forEach(b => {
+      b.setAttribute('aria-pressed', String(Number(b.dataset.rate) === Number(DA.prefs.rate)));
+    });
+    $('#vAuto').checked = !!DA.prefs.autoSpeak;
+    $('#voiceLabel').textContent = DA.prefs.rate < 1 ? `NL ${DA.prefs.rate}×` : 'Suara NL';
+  }
+  populateVoiceModal();
+  $('#voiceBtn').addEventListener('click', () => { populateVoiceModal(); $('#vModal').hidden = false; });
+  $('#vClose').addEventListener('click', () => { $('#vModal').hidden = true; });
+  $('#vDone').addEventListener('click', () => { $('#vModal').hidden = true; });
+  $('#vModal').addEventListener('click', e => { if (e.target === $('#vModal')) $('#vModal').hidden = true; });
+  $('#vEngine').addEventListener('change', e => { DA.prefs.engine = e.target.value; DA.savePrefs(); populateVoiceModal(); });
+  $('#vSpeeds').addEventListener('click', e => {
+    const b = e.target.closest('[data-rate]');
+    if (!b) return;
+    DA.prefs.rate = Number(b.dataset.rate);
+    DA.savePrefs();
+    populateVoiceModal();
+  });
+  $('#vAuto').addEventListener('change', e => { DA.prefs.autoSpeak = e.target.checked; DA.savePrefs(); });
+  $('#vTest').addEventListener('click', () => speak('Goedemorgen! Welkom bij Taalhuis. Laten we samen Nederlands leren!'));
+
+  /* ---------- Pengenal Suara (Speech Recognition nl-NL) ---------- */
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let listening = false, onHeard = null, onLive = null, buf = '';
+  function setMic(on) {
+    listening = on;
+    document.querySelectorAll('.mic').forEach(b => {
+      b.classList.toggle('live', on);
+      b.innerHTML = on ? '⏹ Berhenti Merekam' : '🎤 Mulai Bicara Bahasa Belanda';
+    });
+  }
+  function listen(heard, live) {
+    if (listening) { stopListen(); return; }
+    DA.stop();
+    onHeard = heard; onLive = live; buf = '';
+    if (dict) {
+      setMic(true);
+      dict.start().catch(e => {
+        setMic(false);
+        toast(e && e.code === 'not_granted' ? 'Mikrofon belum diizinkan. Kamu tetap bisa mengetik jawaban di bawah.' : 'Mikrofon belum siap. Coba lagi atau ketik ucapanmu.');
+      });
+      return;
+    }
+    if (SR) {
+      const r = new SR();
+      r.lang = 'nl-NL';
+      r.interimResults = true;
+      r.maxAlternatives = 3;
+      r.onresult = e => {
+        let fin = '', tmp = '';
+        for (const x of e.results) { x.isFinal ? fin += x[0].transcript : tmp += x[0].transcript; }
+        buf = fin || tmp;
+        onLive && onLive((fin + tmp).trim());
+      };
+      r.onerror = e => {
+        toast(e.error === 'not-allowed'
+          ? 'Akses mikrofon diblokir untuk file lokal. Jalankan lewat Live Server / localhost, atau ketik di kolom bawah.'
+          : 'Suara belum terdengar jelas, coba ucapkan sedikit lebih dekat ke mikrofon.');
+      };
+      r.onend = () => { setMic(false); if (buf && onHeard) onHeard(buf); };
+      window._rec = r;
+      setMic(true);
+      try { r.start(); } catch (e) { setMic(false); }
+      return;
+    }
+    toast('Browser ini belum mendukung mikrofon pengenal suara. Gunakan Chrome/Edge, atau ketik di bawah.');
+  }
+  function stopListen() {
+    if (dict) dict.stop().catch(() => {});
+    else if (window._rec) { try { window._rec.stop(); } catch (e) {} }
+  }
+
+  /* ---------- Penilaian Pengucapan Bahasa Belanda yang Akurat ---------- */
+  const normRaw = s => String(s || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[’']/g, "'")
+    .replace(/\b't\b/g, 'het')
+    .replace(/\b'n\b/g, 'een')
+    .replace(/\bz'n\b/g, 'zijn')
+    .replace(/\bm'n\b/g, 'mijn')
+    .replace(/'/g, '')
+    .replace(/[^a-z0-9 ]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const norm = s => DA.expandDutchNumbers(normRaw(s)).replace(/\s+/g, ' ').trim();
+
+  function lev(a, b) {
+    const m = a.length, n = b.length;
+    if (!m) return n;
+    if (!n) return m;
+    let p = Array.from({ length: n + 1 }, (_, j) => j);
+    for (let i = 1; i <= m; i++) {
+      const c = [i];
+      for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      p = c;
+    }
+    return p[n];
+  }
+  const sim = (a, b) => 1 - lev(a, b) / Math.max(a.length, b.length, 1);
+
+  function gradeSingle(target, said) {
+    const t = norm(target).split(' ').filter(Boolean);
+    const h = norm(said).split(' ').filter(Boolean);
+    const per = t.map(w => ({ w, s: h.length ? Math.max(...h.map(x => sim(w, x))) : 0 }));
+    const wordAvg = per.reduce((a, x) => a + x.s, 0) / Math.max(per.length, 1);
+    const whole = sim(norm(target), norm(said));
+    return { score: Math.round(Math.max(0, Math.min(1, 0.6 * wordAvg + 0.4 * whole)) * 100), per };
+  }
+
+  function grade(target, said) {
+    // Jika target punya alternatif garis miring (mis. "jij / je"), ambil kecocokan tertinggi di antara alternatif atau gabungan
+    const alts = String(target || '').includes('/')
+      ? [target, ...String(target).split('/').map(s => s.trim()).filter(Boolean)]
+      : [target];
+    let best = { score: -1, per: [] };
+    for (const alt of alts) {
+      const g = gradeSingle(alt, said);
+      if (g.score > best.score) best = g;
+    }
+    return best;
+  }
+
+  const verdict = s =>
+    s >= 90 ? 'Luar biasa! Pelafalan Belandamu terdengar sangat jernih dan tepat.' :
+    s >= 75 ? 'Bagus sekali! Hampir sempurna — perhatikan kata berwarna kuning.' :
+    s >= 50 ? 'Cukup mendekati. Dengarkan mode 🐢 Pelan atau 🔍 Per Kata lalu coba lagi.' :
+              'Belum pas. Perhatikan tips bunyi di atas, dengarkan pelan, lalu ulangi per suku kata.';
+
+  function coachHTML(id) {
+    return `<div class="coach" id="${id}">
+      <div class="coach-head">
+        <b style="font-size:15px">🎙️ Studio Latih Pengucapan</b>
+        <span class="note">Pengenal bahasa: <b>nl-NL</b></span>
+      </div>
+      <div class="row"><button class="btn or mic" type="button" style="width:100%;justify-content:center;min-height:48px">🎤 Mulai Bicara Bahasa Belanda</button></div>
+      <div class="heard-box"><span class="note">Terdengar:</span> <div class="heard" data-heard>—</div></div>
+      <div data-res></div>
+      <div class="typed">
+        <input data-typed placeholder="Atau ketik kalimat Belanda untuk simulasi penilaian…" aria-label="Ketik ucapan">
+        <button class="btn" type="button" data-check>Nilai</button>
+      </div>
+    </div>`;
+  }
+
+  function bindCoach(box, getTarget, after) {
+    const heard = box.querySelector('[data-heard]'), res = box.querySelector('[data-res]');
+    const showRes = said => {
+      heard.textContent = said || '—';
+      const tg = getTarget();
+      const g = grade(tg, said);
+      res.innerHTML = `<div class="score-row"><div class="score">${g.score}<span style="font-size:18px;color:var(--mute)">/100</span></div><span style="font-weight:700;color:var(${g.score >= 80 ? '--ok' : g.score >= 50 ? '--mid' : '--bad'})">${esc(verdict(g.score))}</span></div>
+        <div class="meter"><i></i></div>
+        <div class="words">${g.per.map(x => `<span class="${x.s >= .85 ? 'w-ok' : x.s >= .55 ? 'w-mid' : 'w-bad'}">${esc(x.w)}</span>`).join('')}</div>`;
+      requestAnimationFrame(() => { const m = res.querySelector('.meter i'); if (m) m.style.width = g.score + '%'; });
+      hist.unshift({ t: tg, s: g.score });
+      hist = hist.slice(0, 30);
+      store.set('hist', hist);
+      renderStats();
+      after && after(g.score);
+    };
+    box.querySelector('.mic').addEventListener('click', () => listen(showRes, t => { heard.textContent = t; }));
+    const inp = box.querySelector('[data-typed]');
+    box.querySelector('[data-check]').addEventListener('click', () => inp.value.trim() && showRes(inp.value));
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter' && inp.value.trim()) showRes(inp.value); });
+  }
+
+  /* ---------- Kamus Pintar ---------- */
+  $('#catSel').innerHTML = `<option value="">Semua kategori (${W.length.toLocaleString('id-ID')})</option><option value="fav">★ Kata Favorit</option>` +
+    Object.entries(CATS).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
+
+  const QUICK_FILTERS = [
+    ['', 'Semua'],
+    ['fav', '★ Favorit'],
+    ['_de', 'Kata "de"'],
+    ['_het', 'Kata "het"'],
+    ['sapaan', 'Sapaan'],
+    ['frasa', 'Frasa Harian'],
+    ['sambung', 'Keterangan & Sambung'],
+    ['kerja', 'Kata Kerja'],
+    ['makanan', 'Makanan'],
+    ['tempat', 'Tempat & Jalan'],
+    ['sifat', 'Kata Sifat'],
+    ['serapan', 'Mirip Indonesia']
+  ];
+  function renderQuickChips() {
+    const curCat = $('#catSel').value;
+    const activeKey = artFilter ? '_' + artFilter : curCat;
+    $('#quickChips').innerHTML = QUICK_FILTERS.map(([k, label]) =>
+      `<button type="button" class="chip" data-chip="${k}" aria-pressed="${activeKey === k}">${esc(label)}</button>`
+    ).join('');
+  }
+  $('#quickChips').addEventListener('click', e => {
+    const b = e.target.closest('[data-chip]');
+    if (!b) return;
+    const k = b.dataset.chip;
+    if (k === '_de' || k === '_het') {
+      artFilter = artFilter === k.slice(1) ? '' : k.slice(1);
+      $('#catSel').value = '';
+    } else {
+      artFilter = '';
+      $('#catSel').value = k;
+    }
+    shown = 120;
+    const f = filtered();
+    if (f.length && !f.includes(sel)) { sel = f[0]; renderCard(); }
+    renderQuickChips();
+    renderList();
+  });
+
+  let shown = 120;
+  const stripArt = s => s.replace(/^(de|het|een) /, '');
+  function filtered() {
+    const q = normRaw($('#q').value), c = $('#catSel').value;
+    const r = W.filter(w => {
+      if (artFilter && w.art !== artFilter) return false;
+      if (!c) return true;
+      return c === 'fav' ? favs.has(w.i) : w.cat === c;
+    });
+    if (!q) return r;
+    const out = [];
+    for (const w of r) {
+      if (!w._a) { w._a = stripArt(normRaw(w.nl)); w._b = normRaw(w.id); w._bs = w.id.split(/[;,(]/).map(x => normRaw(x)); w._full = normRaw(w.nl); }
+      let s = -1;
+      if (w._a === q || w._full === q || w._bs.includes(q)) s = 0;
+      else if (w._a.startsWith(q) || w._full.startsWith(q) || w._b.startsWith(q)) s = 1;
+      else if (w._a.includes(q) || w._full.includes(q) || w._b.includes(q)) s = 2;
+      if (s >= 0) out.push([s, w]);
+    }
+    return out.sort((x, y) => x[0] - y[0]).map(x => x[1]);
+  }
+
+  function renderList() {
+    const f = filtered();
+    $('#count').textContent = `${f.length.toLocaleString('id-ID')} kata & frasa ditemukan`;
+    const part = f.slice(0, shown);
+    $('#list').innerHTML = f.length
+      ? part.map(w => {
+          const badge = w.art ? `<span class="art-badge art-${w.art}">${w.art}</span>` : '';
+          const bareNl = w.art ? w.nl.slice(w.art.length + 1) : w.nl;
+          return `<button class="item" type="button" data-i="${w.i}" aria-current="${w === sel}">
+            <span class="grow">
+              <span class="item-top">${badge}<b>${esc(bareNl)}</b></span>
+              <span class="sub-id">${esc(w.id)}</span>
+              <span class="sub-ph">${esc(w.ph)}</span>
+            </span>
+            ${favs.has(w.i) ? '<span class="star" aria-label="Favorit">★</span>' : ''}
+            <span class="qplay" data-say="${w.i}" title="Putar pelafalan Belanda" aria-label="Dengarkan">🔊</span>
+          </button>`;
+        }).join('') +
+        (f.length > shown ? `<button class="btn" type="button" id="more" style="justify-content:center;width:100%">Tampilkan lebih banyak (${(f.length - shown).toLocaleString('id-ID')} lagi)</button>` : '')
+      : '<div class="empty">Tidak ada kata yang cocok. Coba kata kunci lain atau pilih “Semua”.</div>';
+  }
+
+  function clickableWords(sentence, cls) {
+    return String(sentence || '').split(/(\s+)/).map((tok, idx) => {
+      if (/^\s+$/.test(tok)) return tok;
+      if (tok === '…' || tok === '/') return esc(tok);
+      const wordIdx = Math.floor(idx / 2);
+      const cleanW = tok.replace(/^[“"'(]+|[.,!?;:”"')]+$/g, '');
+      if (!cleanW) return esc(tok);
+      return `<span class="${cls}" data-wclick="${esc(cleanW)}" data-widx="${wordIdx}" title="Klik untuk dengar pelafalan kata '${esc(cleanW)}'">${esc(tok)}</span>`;
+    }).join('');
+  }
+
+  function renderCard(autoPlayNow) {
+    const w = sel;
+    if (!w) return;
+    DA.preload(w.nl);
+    const tips = DA.analyzeDutchWord(w.nl);
+    const ipa = DA.approxDutchIPA(w.ph);
+    const artInfo = w.art === 'de'
+      ? '<span class="art-badge art-de" title="Kata benda bergender umum (de-woord)">Kata benda “de”</span>'
+      : w.art === 'het'
+      ? '<span class="art-badge art-het" title="Kata benda netral (het-woord)">Kata benda “het”</span>'
+      : '';
+
+    $('#card').innerHTML = `
+      <span class="grab"></span>
+      <div class="card-badges">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="cat">${esc(CATS[w.cat] || w.cat)}</span>
+          ${artInfo}
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <div class="mob-sheet-nav">
+            <button type="button" data-a="prev" title="Kata sebelumnya" aria-label="Kata sebelumnya">‹</button>
+            <button type="button" data-a="next" title="Kata berikutnya" aria-label="Kata berikutnya">›</button>
+          </div>
+          <button class="close" type="button" data-a="x" aria-label="Tutup">✕</button>
+        </div>
+      </div>
+
+      <h2 class="hw" id="cardHw">${clickableWords(w.nl, 'hw-w')}</h2>
+      <div class="mean">${esc(w.id)}</div>
+
+      <div class="pron-box">
+        <div class="pron-row">
+          <span class="pron-label">Panduan Pelafalan · HURUF BESAR = Tekanan</span>
+          ${ipa ? `<span class="ipa-badge" title="Perkiraan notasi fonetik IPA Belanda">${esc(ipa)}</span>` : ''}
+        </div>
+        <div class="ph-line">${DA.formatPhoneticHTML(w.ph, esc)}</div>
+        ${tips.length ? `<div class="pron-tips">${tips.map(t => `<div class="pron-tip"><code>${esc(t.badge)}</code><span>${esc(t.desc)}</span></div>`).join('')}</div>` : ''}
+      </div>
+
+      <div class="audio-actions">
+        <button class="btn pri" type="button" data-a="n">🔊 Dengarkan</button>
+        <button class="btn" type="button" data-a="s">🐢 Pelan</button>
+        <button class="btn" type="button" data-a="w">🔍 Eja Per Kata</button>
+        <button class="btn" type="button" data-a="f">${favs.has(w.i) ? '★ Tersimpan' : '☆ Favorit'}</button>
+      </div>
+
+      <div class="ex">
+        <div class="ex-head">
+          <span class="pron-label">Contoh Kalimat (Klik kata untuk dengar satu per satu)</span>
+        </div>
+        <div class="nl" id="cardExNl">${clickableWords(w.exNl, 'ex-w')}</div>
+        <div class="id">${esc(w.exId)}</div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn" type="button" data-a="en">🔊 Putar Kalimat</button>
+          <button class="btn" type="button" data-a="es">🐢 Kalimat Pelan</button>
+          <button class="btn" type="button" data-a="ew">🔍 Kalimat Per Kata</button>
+        </div>
+      </div>
+
+      ${coachHTML('kcoach')}
+    `;
+    bindCoach($('#kcoach'), () => sel.nl.replace(/…/g, '').trim());
+    if (autoPlayNow && DA.prefs.autoSpeak) speak(w.nl);
+  }
+
+  $('#card').addEventListener('click', e => {
+    const wc = e.target.closest('[data-wclick]');
+    if (wc) {
+      wc.classList.add('active-w');
+      setTimeout(() => wc.classList.remove('active-w'), 650);
+      speak(wc.dataset.wclick);
+      return;
+    }
+    const a = e.target.closest('[data-a]');
+    if (!a) return;
+    const k = a.dataset.a;
+    if (k === 'x') { closeSheet(); return; }
+    if (k === 'prev' || k === 'next') {
+      const f = filtered();
+      if (f.length > 1) {
+        const idx = Math.max(0, f.indexOf(sel));
+        sel = f[(idx + (k === 'next' ? 1 : f.length - 1)) % f.length];
+        renderList();
+        renderCard(true);
+        $('#card').scrollTop = 0;
+      }
+      return;
+    }
+    if (k === 'n') speak(sel.nl);
+    if (k === 's') speak(sel.nl, 1);
+    if (k === 'w') {
+      const container = $('#cardHw');
+      DA.speakWordByWord(sel.nl, idx => {
+        container.querySelectorAll('.hw-w').forEach(el => el.classList.toggle('active-w', +el.dataset.widx === idx));
+      });
+    }
+    if (k === 'en') speak(sel.exNl);
+    if (k === 'es') speak(sel.exNl, 1);
+    if (k === 'ew') {
+      const container = $('#cardExNl');
+      DA.speakWordByWord(sel.exNl, idx => {
+        container.querySelectorAll('.ex-w').forEach(el => el.classList.toggle('active-w', +el.dataset.widx === idx));
+      });
+    }
+    if (k === 'f') {
+      favs.has(sel.i) ? favs.delete(sel.i) : favs.add(sel.i);
+      store.set('favs', [...favs]);
+      a.textContent = favs.has(sel.i) ? '★ Tersimpan' : '☆ Favorit';
+      renderList();
+    }
+  });
+
+  $('#list').addEventListener('click', e => {
+    if (e.target.closest('#more')) { shown += 120; renderList(); return; }
+    const say = e.target.closest('[data-say]');
+    const it = e.target.closest('[data-i]');
+    if (!it) return;
+    sel = W[+it.dataset.i];
+    if (say) speak(sel.nl);
+    renderList();
+    renderCard(!say);
+    if (isMobile() && !say) openSheet();
+  });
+
+  const isMobile = () => matchMedia('(max-width: 820px)').matches;
+  function openSheet() { $('#card').classList.add('open'); $('#scrim').hidden = false; document.body.style.overflow = 'hidden'; $('#card').scrollTop = 0; }
+  function closeSheet() { $('#card').classList.remove('open'); $('#scrim').hidden = true; document.body.style.overflow = ''; if (listening) stopListen(); }
+  $('#scrim').addEventListener('click', closeSheet);
+
+  let ty0 = null;
+  $('#card').addEventListener('touchstart', e => { ty0 = $('#card').scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
+  $('#card').addEventListener('touchend', e => { if (ty0 !== null && e.changedTouches[0].clientY - ty0 > 90) closeSheet(); ty0 = null; }, { passive: true });
+
+  /* Pencarian & Kata Acak */
+  function syncSearchUI() {
+    const hasVal = !!$('#q').value.length;
+    $('#qClear').hidden = !hasVal;
+    $('#qHint').hidden = hasVal;
+  }
+  $('#q').addEventListener('input', () => {
+    syncSearchUI();
+    if (document.body.dataset.v !== 'kamus' && document.body.dataset.v !== 'latihan') show('kamus');
+    shown = 120;
+    renderList();
+    const f = filtered();
+    if (f.length && !f.includes(sel)) { sel = f[0]; renderCard(); renderList(); }
+  });
+  $('#qClear').addEventListener('click', () => {
+    $('#q').value = '';
+    syncSearchUI();
+    shown = 120;
+    renderList();
+    $('#q').focus();
+  });
+  $('#catSel').addEventListener('change', () => {
+    artFilter = '';
+    shown = 120;
+    const f = filtered();
+    if (f.length) { sel = f[0]; renderCard(); }
+    renderQuickChips();
+    renderList();
+  });
+  $('#randBtn').addEventListener('click', () => {
+    const pool = filtered().length ? filtered() : W;
+    sel = pool[Math.floor(Math.random() * pool.length)];
+    if (document.body.dataset.v !== 'kamus') show('kamus');
+    renderList();
+    renderCard();
+    speak(sel.nl);
+    if (isMobile()) openSheet();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName) && $('#lesson')?.hidden !== false) {
+      e.preventDefault();
+      if (document.body.dataset.v !== 'kamus') show('kamus');
+      $('#q').focus();
+    }
+    if (e.key === 'Escape') {
+      if (!$('#vModal').hidden) $('#vModal').hidden = true;
+      else if ($('#card').classList.contains('open')) closeSheet();
+    }
+  });
+
+  /* ---------- Latihan Bicara ---------- */
+  function nextTarget() {
+    const pool = filtered().length ? filtered() : W;
+    ptarget = pool[Math.floor(Math.random() * pool.length)];
+    renderPractice();
+  }
+  function ptext() { return (pmode === 'kata' ? ptarget.nl : ptarget.exNl).replace(/…/g, '').trim(); }
+  function renderPractice() {
+    const w = ptarget;
+    if (!w) return;
+    const targetStr = pmode === 'kata' ? w.nl : w.exNl;
+    const tips = DA.analyzeDutchWord(targetStr);
+    $('#pcard').innerHTML = `
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <span class="cat">${esc(CATS[w.cat] || 'Kalimat Pilihan')}</span>
+        <div class="seg" style="margin:0">
+          <button type="button" data-m="kata" aria-pressed="${pmode === 'kata'}">Kata</button>
+          <button type="button" data-m="kalimat" aria-pressed="${pmode === 'kalimat'}">Kalimat</button>
+        </div>
+      </div>
+      <h2 class="hw" id="pracHw">${clickableWords(targetStr, 'hw-w')}</h2>
+      <div class="mean">${esc(pmode === 'kata' ? w.id : w.exId)}</div>
+      <div class="pron-box">
+        ${pmode === 'kata' && w.ph
+          ? `<div class="pron-row"><span class="pron-label">Cara Baca</span><span class="ipa-badge">${esc(DA.approxDutchIPA(w.ph))}</span></div><div class="ph-line">${DA.formatPhoneticHTML(w.ph, esc)}</div>`
+          : `<div class="pron-label">Klik kata mana saja di atas untuk mendengar per kata sebelum merekam seluruh kalimat.</div>`
+        }
+        ${tips.length ? `<div class="pron-tips">${tips.map(t => `<div class="pron-tip"><code>${esc(t.badge)}</code><span>${esc(t.desc)}</span></div>`).join('')}</div>` : ''}
+      </div>
+      <div class="row">
+        <button class="btn pri" type="button" data-p="n">🔊 Dengarkan</button>
+        <button class="btn" type="button" data-p="s">🐢 Pelan</button>
+        <button class="btn" type="button" data-p="w">🔍 Per Kata</button>
+        <button class="btn" type="button" data-p="x">Soal Berikutnya →</button>
+      </div>
+      ${coachHTML('pcoach')}
+    `;
+    bindCoach($('#pcoach'), ptext);
+  }
+  $('#pcard').addEventListener('click', e => {
+    const wc = e.target.closest('[data-wclick]');
+    if (wc) { speak(wc.dataset.wclick); return; }
+    const m = e.target.closest('[data-m]');
+    if (m) { pmode = m.dataset.m; renderPractice(); return; }
+    const p = e.target.closest('[data-p]');
+    if (!p) return;
+    if (p.dataset.p === 'n') speak(ptext());
+    if (p.dataset.p === 's') speak(ptext(), 1);
+    if (p.dataset.p === 'w') {
+      const container = $('#pracHw');
+      DA.speakWordByWord(ptext(), idx => {
+        container.querySelectorAll('.hw-w').forEach(el => el.classList.toggle('active-w', +el.dataset.widx === idx));
+      });
+    }
+    if (p.dataset.p === 'x') nextTarget();
+  });
+
+  function renderStats() {
+    $('#sTot').textContent = hist.length;
+    $('#sAvg').textContent = hist.length ? Math.round(hist.reduce((a, x) => a + x.s, 0) / hist.length) : '–';
+    let st = 0;
+    for (const h of hist) { if (h.s >= 80) st++; else break; }
+    $('#sStreak').textContent = st;
+    $('#hist').innerHTML = hist.length
+      ? hist.slice(0, 10).map(h => `<li><span>${esc(h.t)}</span><em style="background:color-mix(in srgb,var(${h.s >= 80 ? '--ok' : h.s >= 50 ? '--mid' : '--bad'}) 16%,transparent);color:var(${h.s >= 80 ? '--ok' : h.s >= 50 ? '--mid' : '--bad'})">${h.s}</em></li>`).join('')
+      : '<li class="note">Belum ada latihan suara. Tekan tombol mikrofon untuk mencoba!</li>';
+  }
+
+  /* ---------- Susunan Kalimat, Konjugasi Interaktif & Percakapan ---------- */
+  const exRow = (nl, id, spk, lineIdx) =>
+    `<li data-line="${lineIdx ?? ''}">
+      ${spk ? `<span class="spk-avatar ${spk === 'B' ? 'b' : ''}">${spk}</span>` : ''}
+      <span class="t"><b>${esc(nl)}</b><span>${esc(id)}</span></span>
+      <button class="mini" type="button" data-say="${esc(nl)}" title="Putar normal" aria-label="Dengarkan">🔊</button>
+      <button class="mini" type="button" data-slow="${esc(nl)}" title="Putar pelan" aria-label="Dengarkan pelan">🐢</button>
+      <button class="mini" type="button" data-lat="${esc(nl)}" data-id="${esc(id)}">Latih</button>
+    </li>`;
+
+  const SUBJ_SPEAK = ['Ik', 'Jij', 'U', 'Hij', 'Wij'];
+  $('#pats').innerHTML = PATS.map(p => `
+    <div class="pat">
+      <h3>${esc(p.t)}</h3>
+      <div class="formula">${esc(p.f)}</div>
+      <p>${esc(p.d)}</p>
+      <ul class="exl">${p.ex.map(e => exRow(e[0], e[1])).join('')}</ul>
+    </div>`).join('') +
+    `<div class="pat">
+      <h3>Konjugasi Kata Kerja Utama (Klik untuk Dengar)</h3>
+      <p>Ketuk bentuk kata kerja mana saja untuk mendengar pengucapan subjek + kata kerja dalam bahasa Belanda.</p>
+      <div style="overflow-x:auto">
+        <table class="conj">
+          <thead><tr><th>Subjek</th><th>zijn (adalah)</th><th>hebben (punya)</th><th>eten (makan)</th></tr></thead>
+          <tbody>
+            ${CONJ.map((r, ri) => `<tr>${r.map((c, ci) => ci === 0
+              ? `<th>${esc(c)}</th>`
+              : `<td><button type="button" class="conj-btn" data-say="${esc(SUBJ_SPEAK[ri] + ' ' + c)}">🔊 ${esc(c)}</button></td>`
+            ).join('')}</tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      <ul class="exl">${exRow('Ik ben student.', 'Saya mahasiswa.')}${exRow('Hij heeft een fiets.', 'Dia punya sepeda.')}</ul>
+    </div>`;
+
+  $('#dlgs').innerHTML = DLG.map((d, i) => `
+    <div class="pat" data-dlgcard="${i}">
+      <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h3 style="margin:0">${esc(d.t)}</h3>
+        <button class="btn pri" type="button" data-all="${i}">▶ Putar Percakapan</button>
+      </div>
+      <ul class="exl">${d.l.map((l, li) => exRow(l[1], l[2], l[0], li)).join('')}</ul>
+    </div>`).join('');
+
+  function updateDialogButtons() {
+    document.querySelectorAll('[data-all]').forEach(b => {
+      const idx = +b.dataset.all;
+      const on = idx === activeDialogIdx;
+      b.textContent = on ? '⏹ Hentikan' : '▶ Putar Percakapan';
+      b.classList.toggle('or', on);
+      b.classList.toggle('pri', !on);
+    });
+    if (activeDialogIdx < 0) {
+      document.querySelectorAll('.playing-line').forEach(el => el.classList.remove('playing-line'));
+    }
+  }
+
+  $('#v-kalimat').addEventListener('click', e => {
+    const s = e.target.closest('[data-s]');
+    if (s) {
+      document.querySelectorAll('#v-kalimat .seg button').forEach(b => b.setAttribute('aria-pressed', b === s));
+      $('#s-pola').hidden = s.dataset.s !== 'pola';
+      $('#s-dialog').hidden = s.dataset.s !== 'dialog';
+      return;
+    }
+    const a = e.target.closest('[data-all]');
+    if (a) {
+      const idx = +a.dataset.all;
+      if (activeDialogIdx === idx) {
+        DA.stop();
+        activeDialogIdx = -1;
+        updateDialogButtons();
+        return;
+      }
+      activeDialogIdx = idx;
+      updateDialogButtons();
+      const card = document.querySelector(`[data-dlgcard="${idx}"]`);
+      DA.speakSequence(DLG[idx].l.map(l => [l[0], l[1]]), lineIdx => {
+        document.querySelectorAll('.playing-line').forEach(el => el.classList.remove('playing-line'));
+        if (lineIdx >= 0 && card) {
+          const row = card.querySelector(`[data-line="${lineIdx}"]`);
+          if (row) row.classList.add('playing-line');
+        } else {
+          activeDialogIdx = -1;
+          updateDialogButtons();
+        }
+      });
+      return;
+    }
+    const say = e.target.closest('[data-say]');
+    if (say) { speak(say.dataset.say); return; }
+    const slow = e.target.closest('[data-slow]');
+    if (slow) { speak(slow.dataset.slow, 1); return; }
+    const lat = e.target.closest('[data-lat]');
+    if (lat) {
+      const t = lat.dataset.lat;
+      ptarget = { nl: t, id: lat.dataset.id, exNl: t, exId: lat.dataset.id, ph: '', cat: '_k' };
+      pmode = 'kalimat';
+      show('latihan');
+      renderPractice();
+      history.replaceState(null, '', '#latihan');
+    }
+  });
+
+  /* ---------- Studio Pelafalan & Pasangan Minimal ---------- */
+  $('#b-master').innerHTML = DA.SOUND_MASTERCLASS.map(sec => `
+    <div class="sound-section">
+      <h2>${esc(sec.group)}</h2>
+      <p>${esc(sec.desc)}</p>
+      <div class="guide">
+        ${sec.items.map(it => `
+          <article class="g">
+            <div class="g-head">
+              <div class="hw">${esc(it.g)}</div>
+              <span class="g-ipa">${esc(it.ipa)}</span>
+            </div>
+            <p class="g-rule">${esc(it.rule)}</p>
+            <div class="g-exs">
+              ${it.ex.map(([nl, ph, id]) => `
+                <div class="g-ex">
+                  <div>
+                    <b>${esc(nl)}</b>
+                    <small>${esc(ph)} — ${esc(id)}</small>
+                  </div>
+                  <div style="display:flex;gap:5px">
+                    <button type="button" class="mini" data-say="${esc(nl)}" title="Putar normal">🔊</button>
+                    <button type="button" class="mini" data-slow="${esc(nl)}" title="Putar pelan">🐢</button>
+                  </div>
+                </div>`).join('')}
+            </div>
+          </article>`).join('')}
+      </div>
+    </div>`).join('');
+
+  $('#pairsGrid').innerHTML = DA.MINIMAL_PAIRS.map((p, idx) => {
+    const words = [p.a, p.b, ...(p.c ? [p.c] : [])];
+    return `<article class="pair-card">
+      <div style="display:flex;justify-content:space-between;align-items:start;gap:8px">
+        <h3 style="font-size:19px;color:var(--delft)">${esc(p.title)}</h3>
+        <button type="button" class="mini" data-pair="${idx}">🔊 Bandingkan</button>
+      </div>
+      <div class="pair-grid">
+        ${words.map(([nl, ph, id]) => `
+          <button type="button" class="pair-item" data-say="${esc(nl)}">
+            <b>🔊 ${esc(nl)}</b>
+            <code>${esc(ph)}</code>
+            <span>${esc(id)}</span>
+          </button>`).join('')}
+      </div>
+      <p class="note" style="margin:0">${esc(p.note)}</p>
+    </article>`;
+  }).join('');
+
+  $('#v-bunyi').addEventListener('click', e => {
+    const bm = e.target.closest('[data-bmode]');
+    if (bm) {
+      document.querySelectorAll('#v-bunyi .seg button').forEach(b => b.setAttribute('aria-pressed', b === bm));
+      $('#b-master').hidden = bm.dataset.bmode !== 'master';
+      $('#b-pairs').hidden = bm.dataset.bmode !== 'pairs';
+      return;
+    }
+    const say = e.target.closest('[data-say]');
+    if (say) { speak(say.dataset.say); return; }
+    const slow = e.target.closest('[data-slow]');
+    if (slow) { speak(slow.dataset.slow, 1); return; }
+    const pr = e.target.closest('[data-pair]');
+    if (pr) {
+      const p = DA.MINIMAL_PAIRS[+pr.dataset.pair];
+      const list = [p.a, p.b, ...(p.c ? [p.c] : [])].map(x => ['A', x[0]]);
+      DA.speakSequence(list);
+    }
+  });
+
+  /* ---------- Navigasi Tab ---------- */
+  function show(v) {
+    document.body.dataset.v = v;
+    document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
+    document.querySelectorAll('.view').forEach(s => { s.hidden = s.id !== 'v-' + v; });
+    if (v === 'latihan' && !ptarget) nextTarget();
+    if (listening) stopListen();
+    if ($('#card').classList.contains('open')) closeSheet();
+    window.scrollTo(0, 0);
+    window.dispatchEvent(new CustomEvent('kb:view', { detail: v }));
+  }
+  document.querySelector('.tabs').addEventListener('click', e => {
+    const b = e.target.closest('[data-v]');
+    if (b) { show(b.dataset.v); history.replaceState(null, '', '#' + b.dataset.v); }
+  });
+
+  renderQuickChips();
+  renderList();
+  renderCard();
+  renderStats();
+  const h = location.hash.slice(1);
+  show(['kamus', 'kalimat', 'latihan', 'bunyi'].includes(h) ? h : 'belajar');
+
+  window.KB = {
+    W, CATS, speak, listen,
+    stopListen: () => { if (listening) stopListen(); },
+    grade, norm, esc, toast, store,
+    canSpeak: () => !!(dict || SR),
+    show: v => show(v)
+  };
+
+  /* ---------- Dukungan Pasang Aplikasi di HP (PWA) ---------- */
+  let deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredPrompt = e;
+    const row = $('#pwaInstallRow');
+    if (row) row.hidden = false;
+  });
+  $('#pwaInstallBtn')?.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice.catch(() => {});
+    deferredPrompt = null;
+    $('#pwaInstallRow').hidden = true;
+  });
+  if (location.protocol.startsWith('http') && 'serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  /* ---------- Kemampuan Platform Opsional ---------- */
+  if (window.claude && claude.use) {
+    claude.use('tts').then(t => { tts = t; }).catch(() => {});
+    claude.use('dictation').then(d => {
+      if (!d) return;
+      dict = d;
+      d.onPartial(({ text }) => { const live = onLive; live && live((buf + ' ' + text).trim()); });
+      d.onFinal(({ text }) => { buf = (buf + ' ' + text).trim(); onLive && onLive(buf); });
+      d.onState(({ state }) => {
+        if (state === 'listening') setMic(true);
+        else if (state === 'idle') { const was = listening; setMic(false); if (was && buf && onHeard) onHeard(buf); }
+      });
+    }).catch(() => {});
+  }
+}
+</script>
+<script src="belajar.js"></script>
+</body>
+</html>
